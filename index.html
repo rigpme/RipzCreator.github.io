@@ -3,932 +3,802 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fab Academy MkDocs Documentation Studio</title>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Marked.js for clean Markdown -> HTML rendering -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
-  <!-- Google Fonts: Ubuntu & Ubuntu Mono (Material for MkDocs fonts) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-
+  <title>SHAPESHIFT M6 — Design & Circuit Step Slots</title>
   <style>
-    body {
-      font-family: 'Ubuntu', sans-serif;
-    }
-    code, pre, textarea.md-editor, .font-mono {
-      font-family: 'Ubuntu Mono', monospace;
-    }
-    /* Custom subtle scrollbars */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(100, 116, 139, 0.3);
-      border-radius: 3px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(100, 116, 139, 0.55);
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #0b1120;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #957dad;
+      --accent-hover: #7f6599;
+      --success: #10b981;
+      --danger: #ef4444;
+      --card-bg: #ffffff;
+      --card-text: #1e293b;
     }
 
-    /* Authentic Material for MkDocs Preview Typography & Tables */
-    .mkdocs-prose h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 0.75rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid #e2e8f0;
-      line-height: 1.25;
+    * {
+      box-sizing: border-box;
     }
-    .mkdocs-prose h2 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin-top: 1.85rem;
-      margin-bottom: 0.65rem;
-      line-height: 1.3;
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
     }
-    .mkdocs-prose h3 {
+
+    header {
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand h1 {
+      margin: 0;
       font-size: 1.15rem;
       font-weight: 700;
-      color: #334155;
-      margin-top: 1.35rem;
-      margin-bottom: 0.45rem;
     }
-    .mkdocs-prose p {
-      font-size: 0.95rem;
-      line-height: 1.65;
-      color: #334155;
-      margin-bottom: 0.95rem;
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
     }
-    .mkdocs-prose ul {
-      list-style-type: disc;
-      padding-left: 1.5rem;
-      margin-bottom: 1rem;
-      font-size: 0.95rem;
-      color: #334155;
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
     }
-    .mkdocs-prose ol {
-      list-style-type: decimal;
-      padding-left: 1.5rem;
-      margin-bottom: 1rem;
-      font-size: 0.95rem;
-      color: #334155;
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
-    .mkdocs-prose li {
-      margin-bottom: 0.35rem;
-      line-height: 1.6;
+
+    button:hover {
+      background: #2b3a52;
     }
-    .mkdocs-prose blockquote {
-      border-left: 4px solid var(--accent-color, #957dad);
-      background-color: #f8fafc;
-      padding: 0.75rem 1rem;
-      margin: 1rem 0;
-      color: #475569;
-      border-radius: 0 4px 4px 0;
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
-    .mkdocs-prose code {
-      background-color: #f1f5f9;
-      padding: 0.15rem 0.35rem;
-      border-radius: 3px;
-      font-size: 0.85em;
-      color: #0f172a;
+
+    button.primary:hover {
+      background: var(--accent-hover);
     }
-    .mkdocs-prose pre {
-      background-color: #f5f6f8;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      padding: 0.9rem 1rem;
-      overflow-x: auto;
-      margin: 1rem 0;
+
+    button.success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
     }
-    .mkdocs-prose pre code {
+
+    button.danger-outline {
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
       background: transparent;
-      padding: 0;
+    }
+
+    button.danger-outline:hover {
+      background: rgba(239, 68, 68, 0.14);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .meta-strip {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .section-header p {
+      margin: 3px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-badge {
+      background: rgba(149, 125, 173, 0.22);
+      color: #e9d5ff;
+      border: 1px solid rgba(149, 125, 173, 0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .image-drop {
+      border: 2px dashed #475569;
+      border-radius: 10px;
+      background: var(--panel-2);
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .image-drop img {
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 8px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .placeholder-text {
+      color: var(--muted);
       font-size: 0.85rem;
     }
-    .mkdocs-prose table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 1.15rem 0;
-      font-size: 0.875rem;
-      border: 1px solid #e2e8f0;
+
+    .slot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
     }
-    .mkdocs-prose th {
-      background-color: #f8fafc;
-      font-weight: 700;
-      text-align: left;
-      padding: 0.65rem 0.85rem;
-      border-bottom: 2px solid #cbd5e1;
-      color: #1e293b;
+
+    .upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .mkdocs-prose td {
-      padding: 0.6rem 0.85rem;
-      border-bottom: 1px solid #e2e8f0;
-      vertical-align: top;
+
+    .upload-label:hover {
+      background: var(--accent-hover);
     }
-    .mkdocs-prose img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 6px;
-      border: 1px solid #e2e8f0;
-      margin: 1rem 0;
+
+    .upload-label input[type="file"] {
+      display: none;
     }
-    .mkdocs-prose hr {
-      border: 0;
-      border-top: 1px solid #e2e8f0;
-      margin: 1.5rem 0;
+
+    .status-bar {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    /* Highlight prompt placeholders visually in preview so student sees what still needs filling */
-    .prompt-placeholder {
-      background-color: #fef3c7;
-      color: #92400e;
-      padding: 0.1rem 0.35rem;
-      border-radius: 4px;
-      font-family: 'Ubuntu Mono', monospace;
-      font-size: 0.85em;
-      border: 1px dashed #f59e0b;
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #065f46;
+      color: #ecfdf5;
+      border: 1px solid #10b981;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
     }
-  </style>
-</head>
-<body class="bg-slate-900 text-slate-100 h-screen flex flex-col overflow-hidden">
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden items-center gap-2 bg-slate-800 text-white px-4 py-2.5 rounded-lg shadow-xl border border-slate-600 text-xs font-medium">
-    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span id="toastMsg">Saved</span>
-  </div>
-
-  <!-- Confirm Reset Modal (No window.confirm()) -->
-  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
-    <div class="bg-slate-800 border border-slate-700 rounded-xl max-w-md w-full p-5 shadow-2xl">
-      <h3 class="text-base font-bold text-white">Reset to Blank Student Templates?</h3>
-      <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-        This will clear your current typed text and uploaded photos back to the starter Fab Academy prompt templates.
-      </p>
-      <div class="mt-5 flex justify-end gap-2">
-        <button onclick="closeResetModal()" class="px-3 py-1.5 rounded bg-slate-700 hover:bg-slate-600 text-xs font-medium cursor-pointer">
-          Cancel
-        </button>
-        <button onclick="confirmResetTemplates()" class="px-3 py-1.5 rounded bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer">
-          Yes, Reset Templates
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- STUDIO TOP BAR -->
-  <header class="bg-slate-950 border-b border-slate-800 px-3 sm:px-5 h-14 flex items-center justify-between gap-3 shrink-0">
-    <div class="flex items-center gap-2.5 min-w-0">
-      <div class="w-7 h-7 rounded bg-[#957dad] flex items-center justify-center text-white font-bold text-sm shrink-0">
-        FA
-      </div>
-      <div class="min-w-0">
-        <h1 class="text-sm font-bold text-white truncate">Fab Academy MkDocs Documentation Studio</h1>
-        <p class="text-[11px] text-slate-400 truncate hidden sm:block">Write in your own words • Upload your sketches • Export clean MkDocs site</p>
-      </div>
-    </div>
-
-    <!-- Mobile View Switcher (Editor vs Live Preview) -->
-    <div class="flex md:hidden bg-slate-800 p-0.5 rounded-lg border border-slate-700 text-xs">
-      <button id="mobTabEdit" onclick="setMobilePane('edit')" class="px-2.5 py-1 rounded bg-slate-700 text-white font-bold">Editor</button>
-      <button id="mobTabPrev" onclick="setMobilePane('preview')" class="px-2.5 py-1 rounded text-slate-300">Preview</button>
-    </div>
-
-    <!-- Export & Utility Buttons -->
-    <div class="flex items-center gap-2 shrink-0">
-      <span id="saveStatus" class="text-[11px] text-emerald-400 hidden lg:inline mr-1">Auto-saved locally</span>
-
-      <button onclick="openResetModal()" title="Reset to blank starter templates" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs transition cursor-pointer hidden sm:inline-flex items-center gap-1">
-        <span>Reset</span>
-      </button>
-
-      <button onclick="exportMarkdownBundle()" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 text-xs font-medium transition cursor-pointer inline-flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-        <span class="hidden sm:inline">Export .md + mkdocs.yml</span>
-        <span class="sm:hidden">.md</span>
-      </button>
-
-      <button onclick="exportStandaloneHTML()" class="px-3 py-1.5 rounded bg-[#957dad] hover:bg-[#82699b] text-white text-xs font-bold shadow transition cursor-pointer inline-flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-        <span>Export Website (.html)</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- SHAREABLE SAVE LINK BAR (FOR SWITCHING SHARED SCHOOL LAPTOPS) -->
-  <div class="bg-slate-900/95 border-b border-slate-800 px-3 sm:px-5 py-2 flex flex-col sm:flex-row sm:items-center gap-2 shrink-0">
-    <div class="flex items-center gap-2 shrink-0">
-      <button type="button" onclick="copySaveLink()" class="px-3 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition cursor-pointer">
-        Copy Save Link
-      </button>
-      <span class="text-[11px] font-bold text-slate-300">Laptop Sync URL:</span>
-    </div>
-    <input
-      id="saveLinkBox"
-      type="text"
-      readonly
-      placeholder="Click Copy Save Link before switching school laptops, then paste the link into a note or chat"
-      class="flex-1 bg-slate-950 border border-slate-700 rounded px-2.5 py-1 text-xs font-mono text-slate-200 focus:outline-none focus:border-emerald-500"
-    />
-    <span id="linkSyncStatus" class="text-[11px] text-slate-400 truncate max-w-xs">Paste link on any laptop to restore</span>
-  </div>
-
-  <!-- MAIN SPLIT-SCREEN WORKSPACE -->
-  <div class="flex-1 flex min-h-0 overflow-hidden">
-
-    <!-- =================================================================== -->
-    <!-- LEFT PANE: STUDENT MARKDOWN EDITOR & PHOTO UPLOADER                 -->
-    <!-- =================================================================== -->
-    <section id="editorPane" class="w-full md:w-[46%] lg:w-[43%] bg-slate-900 border-r border-slate-800 flex flex-col min-h-0">
-
-      <!-- 1. Site Metadata Settings (Collapsible) -->
-      <div class="bg-slate-950/60 border-b border-slate-800 p-3">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">1. Your Site Details</span>
-          <label class="flex items-center gap-1.5 text-[11px] text-slate-400 cursor-pointer">
-            <span>Theme Color:</span>
-            <input id="metaColor" type="color" value="#957dad" oninput="updateMetadata()" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0" />
-          </label>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <input id="metaStudent" type="text" oninput="updateMetadata()" placeholder="Your Full Name" class="bg-slate-800 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#957dad]" />
-          <input id="metaProject" type="text" oninput="updateMetadata()" placeholder="Project Name (e.g. SHAPESHIFT M6)" class="bg-slate-800 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#957dad]" />
-          <input id="metaLab" type="text" oninput="updateMetadata()" placeholder="School / Lab (e.g. DGI Fab Lab)" class="bg-slate-800 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#957dad]" />
-        </div>
-      </div>
-
-      <!-- 2. Page Selector Tabs -->
-      <div class="bg-slate-900 border-b border-slate-800 px-3 pt-2 flex items-center gap-1 overflow-x-auto shrink-0">
-        <button onclick="selectDocPage('index')" data-doc-btn="index" class="doc-btn px-3 py-1.5 rounded-t text-xs font-bold bg-slate-800 text-white border-t border-x border-slate-700 whitespace-nowrap cursor-pointer">
-          index.md (Home &amp; Idea)
-        </button>
-        <button onclick="selectDocPage('proposal')" data-doc-btn="proposal" class="doc-btn px-3 py-1.5 rounded-t text-xs font-medium text-slate-400 hover:text-white whitespace-nowrap cursor-pointer">
-          proposal.md (Proposal)
-        </button>
-        <button onclick="selectDocPage('applications')" data-doc-btn="applications" class="doc-btn px-3 py-1.5 rounded-t text-xs font-medium text-slate-400 hover:text-white whitespace-nowrap cursor-pointer">
-          applications.md (10 Questions)
-        </button>
-        <button onclick="selectDocPage('design')" data-doc-btn="design" class="doc-btn px-3 py-1.5 rounded-t text-xs font-medium text-slate-400 hover:text-white whitespace-nowrap cursor-pointer">
-          design-plan.md (CAD &amp; Circuit)
-        </button>
-      </div>
-
-      <!-- 3. Markdown Formatting & Photo Upload Toolbar -->
-      <div class="bg-slate-800 border-b border-slate-700 px-3 py-1.5 flex flex-wrap items-center gap-1.5 shrink-0">
-        <button onclick="insertMarkdown('## Heading\n')" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-200 cursor-pointer" title="Insert Heading">H2</button>
-        <button onclick="insertMarkdown('### Subheading\n')" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-200 cursor-pointer" title="Insert Subheading">H3</button>
-        <button onclick="insertMarkdown('**bold text**')" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-200 cursor-pointer" title="Bold">B</button>
-        <button onclick="insertMarkdown('- List item 1\n- List item 2\n')" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs text-slate-200 cursor-pointer" title="Bullet List">• List</button>
-        <button onclick="insertMarkdown('| Part | Purpose | Cost |\n| :--- | :--- | :--- |\n| Item 1 | Description | $0.00 |\n')" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs text-slate-200 cursor-pointer" title="Insert Table">Table</button>
-        <button onclick="insertMarkdown('```cpp\n// paste your code here\n```\n')" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs font-mono text-slate-200 cursor-pointer" title="Code Block">&lt;/&gt;</button>
-
-        <div class="h-4 w-[1px] bg-slate-600 mx-0.5"></div>
-
-        <!-- Real Photo / Sketch Uploader -->
-        <label class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1 transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-          <span>+ Upload Sketch / CAD Photo</span>
-          <input id="imageUploadInput" type="file" accept="image/*" onchange="handleImageUpload(event)" class="hidden" />
-        </label>
-      </div>
-
-      <!-- Uploaded Media Strip (Shows thumbnails of uploaded sketches/CAD screenshots) -->
-      <div id="mediaStrip" class="hidden bg-slate-950 border-b border-slate-800 px-3 py-2 flex items-center gap-2 overflow-x-auto shrink-0">
-        <span class="text-[11px] text-slate-400 shrink-0">Uploaded Images:</span>
-        <div id="mediaThumbnails" class="flex items-center gap-2"></div>
-      </div>
-
-      <!-- 4. Distraction-Free Markdown Textarea -->
-      <div class="flex-1 flex flex-col min-h-0 relative">
-        <textarea id="markdownTextarea" oninput="handleEditorInput()" spellcheck="true" placeholder="Write your documentation in your own words here..." class="md-editor flex-1 w-full bg-slate-900 text-slate-100 p-4 text-sm leading-relaxed resize-none focus:outline-none"></textarea>
-      </div>
-
-      <!-- Bottom Helper Tip -->
-      <div class="bg-slate-950 border-t border-slate-800 px-3 py-2 text-[11px] text-slate-400 flex items-center justify-between shrink-0">
-        <span>Tip: Replace all <span class="text-amber-400 font-mono">[bracketed prompts]</span> with your own sentences.</span>
-        <span id="wordCount" class="font-mono text-slate-500">0 words</span>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- RIGHT PANE: LIVE MATERIAL FOR MKDOCS PREVIEW                        -->
-    <!-- =================================================================== -->
-    <section id="previewPane" class="hidden md:flex flex-1 flex-col bg-white text-slate-800 min-h-0 overflow-hidden">
-
-      <!-- Authentic Material for MkDocs Preview Header -->
-      <div id="prevHeader" style="background-color: #957dad;" class="text-white px-4 h-12 flex items-center justify-between shadow-sm shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 3 1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"></path>
-          </svg>
-          <span id="prevHeaderTitle" class="font-bold text-sm truncate">
-            Student Name - Fab Academy
-          </span>
-        </div>
-        <span class="text-[11px] bg-black/20 px-2 py-0.5 rounded font-mono shrink-0">
-          Live MkDocs Preview
-        </span>
-      </div>
-
-      <!-- MkDocs Navigation Tabs Bar -->
-      <div id="prevSubHeader" style="background-color: #957dad; filter: brightness(0.92);" class="text-white px-4 flex items-center gap-4 text-xs font-medium shrink-0 overflow-x-auto">
-        <button onclick="selectDocPage('index')" class="py-2 border-b-2 border-white/90 whitespace-nowrap cursor-pointer">Home</button>
-        <button onclick="selectDocPage('proposal')" class="py-2 border-b-2 border-transparent hover:border-white/60 whitespace-nowrap cursor-pointer">Final Project Proposal</button>
-        <button onclick="selectDocPage('applications')" class="py-2 border-b-2 border-transparent hover:border-white/60 whitespace-nowrap cursor-pointer">Applications &amp; Implications</button>
-        <button onclick="selectDocPage('design')" class="py-2 border-b-2 border-transparent hover:border-white/60 whitespace-nowrap cursor-pointer">Design &amp; Fabrication Plan</button>
-      </div>
-
-      <!-- MkDocs 3-Column Body (Left Nav + Center Content + Right TOC) -->
-      <div id="previewScrollContainer" class="flex-1 overflow-y-auto flex">
-
-        <!-- Left Navigation Sidebar (MkDocs Style) -->
-        <aside class="hidden lg:block w-52 shrink-0 border-r border-slate-200 p-4 text-xs">
-          <div id="prevSidebarProject" class="font-bold text-slate-800 mb-3">
-            SHAPESHIFT M6
-          </div>
-          <ul class="space-y-1.5 text-slate-600">
-            <li><button onclick="selectDocPage('index')" data-prev-nav="index" class="prev-nav-item text-left w-full py-1 px-2 rounded hover:bg-slate-100 cursor-pointer">Home &amp; Idea</button></li>
-            <li><button onclick="selectDocPage('proposal')" data-prev-nav="proposal" class="prev-nav-item text-left w-full py-1 px-2 rounded hover:bg-slate-100 cursor-pointer">Final Project Proposal</button></li>
-            <li><button onclick="selectDocPage('applications')" data-prev-nav="applications" class="prev-nav-item text-left w-full py-1 px-2 rounded hover:bg-slate-100 cursor-pointer">Applications &amp; Implications</button></li>
-            <li><button onclick="selectDocPage('design')" data-prev-nav="design" class="prev-nav-item text-left w-full py-1 px-2 rounded hover:bg-slate-100 cursor-pointer">Design &amp; Fabrication Plan</button></li>
-          </ul>
-        </aside>
-
-        <!-- Center Markdown Article -->
-        <div class="flex-1 min-w-0 px-6 sm:px-10 py-7 max-w-3xl">
-          <article id="previewArticle" class="mkdocs-prose">
-            <!-- Rendered Markdown appears here -->
-          </article>
-
-          <hr class="my-8 border-slate-200" />
-          <footer class="text-xs text-slate-500 flex flex-wrap justify-between gap-2 pb-6">
-            <span id="prevFooterCopy">Copyright 2026 Student Name - Creative Commons Attribution Non Commercial</span>
-            <span>Made with Material for MkDocs</span>
-          </footer>
-        </div>
-
-        <!-- Right Table of Contents Sidebar -->
-        <aside class="hidden xl:block w-48 shrink-0 p-5 text-xs">
-          <div class="border-l border-slate-200 pl-3">
-            <div class="font-bold text-slate-800 mb-2">Table of contents</div>
-            <ul id="prevToc" class="space-y-1.5 text-slate-600"></ul>
-          </div>
-        </aside>
-
-      </div>
-    </section>
-
-  </div>
-
-  <script>
-    // =========================================================================
-    // 1. STARTER STUDENT TEMPLATES (Guiding prompts, NOT AI-written prose)
-    // =========================================================================
-    const DEFAULT_DATA = {
-      meta: {
-        studentName: '',
-        projectTitle: 'SHAPESHIFT M6',
-        labName: 'DGI Fab Lab',
-        accentColor: '#957dad'
-      },
-      images: {}, // { "img_1": "data:image/png;base64,..." }
-      pages: {
-        index: `# Welcome to My Fab Academy Selection Site
-
-Hi! I am **[Write your name here]**, a student at **[Write your school/lab name]**. This site documents my final project idea for Fab Academy selection.
-
-## Why I Chose This Project
-
-[Write 3–4 sentences in your own words explaining why you are excited about spherical robots that can separate and join together. Mention what inspired you and what problem you want to solve.]
-
-## My Idea in Simple Words
-
-My project is called **SHAPESHIFT M6**. It is a set of small spherical robots (balls) that have two modes:
-
-1. **Separated Mode (Exploring):** [Explain in your own words what each ball does when rolling alone—for example, checking temperature, light, or exploring tight spaces.]
-2. **Assembled Mode (Working Together):** [Explain in your own words what happens when the balls connect together—for example, pushing a heavier object or crossing a step.]
-
-## My Initial Sketch
-
-[Click "+ Upload Sketch / CAD Photo" in the toolbar above to insert a photo of your hand-drawn notebook sketch here!]
-`,
-
-        proposal: `# Final Project Proposal
-
-## 1. What Problem Am I Solving?
-
-[Write 2–3 sentences about why a single fixed-shape robot struggles to both fit into tight spaces and push heavy objects.]
-
-## 2. How Each Robot Ball Works
-
-Each 150 mm spherical module has three main parts that I will design and make:
-
-- **Outer Shell & Docking Ring:** [Describe your 3D-printed sphere halves and the 6 connection ports around the middle.]
-- **Internal Drive System:** [Describe how two small motors and wheels inside the ball make it roll like a hamster ball.]
-- **Magnetic + Servo Lock:** [Explain why magnets alone slip apart, and how a small servo hook will lock two balls together.]
-
-## 3. My Spiral Development Plan (Step-by-Step)
-
-Because building 6 robots at once is risky, I will build my project in 4 small stages:
-
-- **Spiral 1 (One Rolling Ball):** Build 1 sphere, mill 1 custom circuit board, and get it rolling and sending sensor data over Wi-Fi.
-- **Spiral 2 (Docking Test Pair):** Print 1 male port and 1 female servo-locking port and test if they hold together when pulled.
-- **Spiral 3 (Two Balls Connecting):** Build a second ball and use an overhead webcam to guide the two balls to dock automatically.
-- **Spiral 4 (Full 6-Ball Swarm):** Build all 6 balls and test both exploring and pushing a payload together.
-`,
-
-        applications: `# Applications & Implications
-
-Here are my answers to the 10 Fab Academy final project planning questions:
-
-## 1. What will it do?
-[Write in your own words what SHAPESHIFT M6 will do in both separated mode and connected mode.]
-
-## 2. Who's done what beforehand?
-[Mention 1 or 2 similar projects you researched, such as MIT M-Blocks or BB-8 style rolling robots, and how your project is different.]
-
-## 3. What will you design?
-- [List the 3D parts you will model in Fusion 360]
-- [List the 2D parts you will laser cut]
-- [List the custom circuit board you will design in KiCad]
-- [List the code you will write]
-
-## 4. What materials and components will be used?
-
-| Component / Material | Purpose |
-| :--- | :--- |
-| PLA / PETG Filament | 3D printing the outer sphere shells and docking ports |
-| 3 mm Acrylic Sheet | Laser-cutting the internal chassis plate |
-| ESP32-C3 Microcontroller | Main processor with Wi-Fi / ESP-NOW communication |
-| 2× N20 Geared Motors | Driving the internal wheels |
-| MG90S Micro Servo | Locking the mechanical hook inside the docking port |
-| N52 Neodymium Magnets | Pulling the docking ports together |
-| [Add any sensor you plan to use] | [What does it measure?] |
-
-## 5. Where will they come from?
-[State which materials come from your school Fab Lab inventory and which motors/sensors will be ordered from local/online suppliers.]
-
-## 6. How much will they cost?
-
-| Item | Quantity | Estimated Cost (USD) |
-| :--- | :--- | :--- |
-| Microcontroller & PCB components | 1 set | $[Enter cost] |
-| Motors, wheels & servo | 1 set | $[Enter cost] |
-| Battery & voltage regulators | 1 set | $[Enter cost] |
-| 3D printing filament & acrylic | 1 set | $[Enter cost] |
-| **Total for 1 Module** | **1** | **$[Total]** |
-
-## 7. What parts and systems will be made?
-[List the physical parts and electronic boards you will fabricate yourself rather than buy off-the-shelf.]
-
-## 8. What processes will be used?
-- **3D Design & Printing:** Fusion 360 + Prusa 3D printer
-- **2D Cutting:** Laser cutter for acrylic internal frame
-- **Electronics Production:** KiCad + Roland SRM-20 PCB milling + soldering
-- **Programming:** Arduino / C++ for the robot + Python OpenCV for camera tracking
-
-## 9. What questions need to be answered?
-1. [Example: How heavy does the battery counterweight need to be so the inner frame doesn't flip upside down?]
-2. [Add another technical question you need to test]
-3. [Add a third question]
-
-## 10. How will it be evaluated?
-[Explain how your teacher and evaluators will know your project succeeded—for example: 1 ball rolls reliably, 2 ports lock without slipping, and multiple balls push a block together.]
-`,
-
-        design: `# Design & Fabrication Plan
-
-## 1. 3D CAD Design (Fusion 360)
-
-[Upload a screenshot of your Fusion 360 3D model here using the "+ Upload Sketch / CAD Photo" button!]
-
-### Key Measurements I Planned
-- **Sphere Outer Diameter:** 150 mm (3 mm wall thickness)
-- **Shell Split Line:** Moved 22 mm above the center so the top cap can open without removing the 6 docking ports.
-- **Internal Frame Diameter:** 114 mm (leaves 3 mm gap inside the sphere so it doesn't rub).
-
-[Write 2–3 sentences describing what you already tried in Fusion 360 and what changes you plan to make next.]
-
-## 2. Electronics & Custom PCB Plan (KiCad)
-
-For Fab Academy, I will design and mill my own circuit board instead of using a pre-made Arduino board.
-
-- **Brain:** ESP32-C3 (chosen because it is small and has built-in Wi-Fi / ESP-NOW).
-- **Motor Driver:** TB6612FNG (controls the two N20 drive motors forward and backward).
-- **Power:** 2S 7.4V LiPo battery at the bottom of the frame (also acts as a low weight to keep the robot upright).
-
-[Upload a sketch or block diagram of your wiring connections here.]
-
-## 3. What I Need to Learn Next
-
-- [List 2 or 3 skills you are looking forward to learning during Fab Academy, such as PCB milling on the SRM-20 or programming ESP-NOW.]
-`
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media print {
+      header, .tabs, .slot-actions, .meta-strip .no-print, .status-bar, .toast {
+        display: none !important;
       }
-    };
-
-    const STORAGE_KEY = 'fab_academy_mkdocs_studio_v1';
-    let appState = loadState();
-    let currentDocKey = 'index';
-
-    // =========================================================================
-    // 2. STATE PERSISTENCE (LocalStorage + URL Hash Save Link)
-    // =========================================================================
-    function normalizeState(parsed) {
-      return {
-        meta: { ...DEFAULT_DATA.meta, ...((parsed && parsed.meta) || {}) },
-        images: (parsed && parsed.images && typeof parsed.images === 'object') ? parsed.images : {},
-        pages: { ...DEFAULT_DATA.pages, ...((parsed && parsed.pages) || {}) }
-      };
-    }
-
-    function encodeStateToHash(stateObj) {
-      const jsonStr = JSON.stringify(stateObj);
-      const bytes = new TextEncoder().encode(jsonStr);
-      let binary = '';
-      bytes.forEach((b) => { binary += String.fromCharCode(b); });
-      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    }
-
-    function decodeStateFromHash(encoded) {
-      let base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
-      while (base64.length % 4) base64 += '=';
-      const binary = atob(base64);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      const jsonStr = new TextDecoder().decode(bytes);
-      return JSON.parse(jsonStr);
-    }
-
-    function loadState() {
-      try {
-        const hash = window.location.hash || '';
-        if (hash.startsWith('#save=')) {
-          const fromHash = normalizeState(decodeStateFromHash(hash.slice(6)));
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(fromHash));
-          } catch (e) {}
-          return fromHash;
-        }
-      } catch (e) {
-        console.warn('Could not decode progress from URL hash:', e);
+      body {
+        background: #fff;
+        color: #000;
       }
-
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          return normalizeState(JSON.parse(raw));
-        }
-      } catch (e) {
-        console.warn('Could not load saved state:', e);
+      .step-card {
+        break-inside: avoid;
+        background: #fff;
+        color: #000;
+        border: 1px solid #cbd5e1;
       }
-      return JSON.parse(JSON.stringify(DEFAULT_DATA));
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-        const statusEl = document.getElementById('saveStatus');
-        if (statusEl) {
-          statusEl.textContent = 'Saved just now';
-          clearTimeout(window._saveLabelTimer);
-          window._saveLabelTimer = setTimeout(() => {
-            statusEl.textContent = 'Auto-saved locally';
-          }, 1500);
-        }
-      } catch (e) {
-        showToast('Storage full—consider using smaller compressed images.');
+      .image-drop {
+        background: #f8fafc;
+        border-color: #cbd5e1;
       }
     }
-
-    function syncInputsFromState() {
-      document.getElementById('metaStudent').value = appState.meta.studentName || '';
-      document.getElementById('metaProject').value = appState.meta.projectTitle || '';
-      document.getElementById('metaLab').value = appState.meta.labName || '';
-      document.getElementById('metaColor').value = appState.meta.accentColor || '#957dad';
-      renderMediaStrip();
-      selectDocPage(currentDocKey);
-    }
-
-    function copySaveLink() {
-      const box = document.getElementById('saveLinkBox');
-      const syncStatus = document.getElementById('linkSyncStatus');
-      const encoded = encodeStateToHash(appState);
-
-      try {
-        history.replaceState(null, '', '#save=' + encoded);
-      } catch (e) {
-        window.location.hash = 'save=' + encoded;
-      }
-
-      const fullUrl = window.location.href;
-      box.value = fullUrl;
-
-      const sizeNote = fullUrl.length > 60000
-        ? ' (Long URL due to images—avoid huge photos if a chat cuts off links)'
-        : '';
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(fullUrl).then(() => {
-          syncStatus.textContent = 'Save link copied!' + sizeNote;
-          showToast('Save link copied! Paste it in a note or chat to open on another laptop.');
-        }).catch(() => {
-          box.select();
-          syncStatus.textContent = 'Press Ctrl+C / Cmd+C to copy link' + sizeNote;
-          showToast('Link generated in box—press Ctrl+C to copy.');
-        });
-      } else {
-        box.select();
-        syncStatus.textContent = 'Press Ctrl+C / Cmd+C to copy link' + sizeNote;
-        showToast('Link generated in box—press Ctrl+C to copy.');
-      }
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      document.getElementById('toastMsg').textContent = msg;
-      t.classList.remove('hidden');
-      t.classList.add('flex');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        t.classList.add('hidden');
-        t.classList.remove('flex');
-      }, 2600);
-    }
-
-    // =========================================================================
-    // 3. EDITOR & LIVE PREVIEW RENDERING
-    // =========================================================================
-    function updateMetadata() {
-      appState.meta.studentName = document.getElementById('metaStudent').value;
-      appState.meta.projectTitle = document.getElementById('metaProject').value;
-      appState.meta.labName = document.getElementById('metaLab').value;
-      appState.meta.accentColor = document.getElementById('metaColor').value;
-      saveState();
-      renderPreview();
-    }
-
-    function selectDocPage(pageKey) {
-      currentDocKey = pageKey;
-
-      // Update Editor Tabs
-      document.querySelectorAll('.doc-btn').forEach(btn => {
-        if (btn.dataset.docBtn === pageKey) {
-          btn.className = 'doc-btn px-3 py-1.5 rounded-t text-xs font-bold bg-slate-800 text-white border-t border-x border-slate-700 whitespace-nowrap cursor-pointer';
-        } else {
-          btn.className = 'doc-btn px-3 py-1.5 rounded-t text-xs font-medium text-slate-400 hover:text-white whitespace-nowrap cursor-pointer';
-        }
-      });
-
-      // Update Preview Left Sidebar highlight
-      document.querySelectorAll('.prev-nav-item').forEach(btn => {
-        if (btn.dataset.prevNav === pageKey) {
-          btn.style.color = appState.meta.accentColor;
-          btn.classList.add('font-bold', 'bg-slate-100');
-        } else {
-          btn.style.color = '';
-          btn.classList.remove('font-bold', 'bg-slate-100');
-        }
-      });
-
-      const textarea = document.getElementById('markdownTextarea');
-      textarea.value = appState.pages[pageKey] || '';
-      updateWordCount();
-      renderPreview();
-      document.getElementById('previewScrollContainer').scrollTo({ top: 0 });
-    }
-
-    function handleEditorInput() {
-      const val = document.getElementById('markdownTextarea').value;
-      appState.pages[currentDocKey] = val;
-      updateWordCount();
-      saveState();
-      renderPreview();
-    }
-
-    function updateWordCount() {
-      const text = (appState.pages[currentDocKey] || '').trim();
-      const words = text ? text.split(/\s+/).length : 0;
-      document.getElementById('wordCount').textContent = `${words} words`;
-    }
-
-    function insertMarkdown(snippet) {
-      const ta = document.getElementById('markdownTextarea');
-      const start = ta.selectionStart;
-      const end = ta.selectionEnd;
-      const before = ta.value.substring(0, start);
-      const after = ta.value.substring(end);
-      ta.value = before + snippet + after;
-      ta.focus();
-      ta.selectionStart = ta.selectionEnd = start + snippet.length;
-      handleEditorInput();
-    }
-
-    function handleImageUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const imgId = 'img_' + Date.now();
-        appState.images[imgId] = reader.result;
-        saveState();
-        renderMediaStrip();
-        insertMarkdown(`\n![${file.name}](media://${imgId})\n`);
-        showToast('Image inserted into Markdown.');
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
-    }
-
-    function renderMediaStrip() {
-      const strip = document.getElementById('mediaStrip');
-      const container = document.getElementById('mediaThumbnails');
-      const ids = Object.keys(appState.images || {});
-      if (!ids.length) {
-        strip.classList.add('hidden');
-        container.innerHTML = '';
-        return;
-      }
-      strip.classList.remove('hidden');
-      container.innerHTML = ids.map(id => `
-        <button type="button" onclick="insertMarkdown('![Sketch](media://${id})')" title="Click to insert media://${id}" class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded px-2 py-1 text-[11px] text-slate-200 shrink-0 cursor-pointer">
-          <img src="${appState.images[id]}" alt="${id}" class="w-6 h-6 object-cover rounded" />
-          <span class="font-mono">${id}</span>
-        </button>
-      `).join('');
-    }
-
-    // Resolve custom `media://img_id` tokens into embedded data URLs for preview & export
-    function resolveMediaTokens(mdText) {
-      return mdText.replace(/media:\/\/(img_[a-zA-Z0-9_]+)/g, (match, imgId) => {
-        return appState.images[imgId] || match;
-      });
-    }
-
-    function renderPreview() {
-      const student = (appState.meta.studentName || '').trim() || 'Your Name';
-      const project = (appState.meta.projectTitle || '').trim() || 'SHAPESHIFT M6';
-      const lab = (appState.meta.labName || '').trim() || 'Fab Lab';
-      const color = appState.meta.accentColor || '#957dad';
-
-      // Apply theme color
-      document.documentElement.style.setProperty('--accent-color', color);
-      document.getElementById('prevHeader').style.backgroundColor = color;
-      document.getElementById('prevSubHeader').style.backgroundColor = color;
-      document.getElementById('prevHeaderTitle').textContent = `${student} - Fab Academy (${lab})`;
-      document.getElementById('prevSidebarProject').textContent = project;
-      document.getElementById('prevFooterCopy').textContent = `Copyright 2026 ${student} - Creative Commons Attribution Non Commercial`;
-
-      const rawMd = resolveMediaTokens(appState.pages[currentDocKey] || '');
-      const articleEl = document.getElementById('previewArticle');
-      articleEl.innerHTML = marked.parse(rawMd);
-
-      // Build right Table of Contents from headings
-      const tocEl = document.getElementById('prevToc');
-      const headings = Array.from(articleEl.querySelectorAll('h2, h3'));
-      tocEl.innerHTML = headings.map((h, idx) => {
-        const id = 'sec-' + idx;
-        h.id = id;
-        const pad = h.tagName === 'H3' ? 'pl-3 text-[11px]' : 'font-medium';
-        return `<li class="${pad}"><a href="#${id}" class="hover:underline">${h.textContent}</a></li>`;
-      }).join('');
-    }
-
-    function setMobilePane(pane) {
-      const editPane = document.getElementById('editorPane');
-      const prevPane = document.getElementById('previewPane');
-      const tabEdit = document.getElementById('mobTabEdit');
-      const tabPrev = document.getElementById('mobTabPrev');
-
-      if (pane === 'preview') {
-        editPane.classList.add('hidden');
-        prevPane.classList.remove('hidden');
-        prevPane.classList.add('flex');
-        tabPrev.className = 'px-2.5 py-1 rounded bg-slate-700 text-white font-bold';
-        tabEdit.className = 'px-2.5 py-1 rounded text-slate-300';
-        renderPreview();
-      } else {
-        prevPane.classList.add('hidden');
-        prevPane.classList.remove('flex');
-        editPane.classList.remove('hidden');
-        tabEdit.className = 'px-2.5 py-1 rounded bg-slate-700 text-white font-bold';
-        tabPrev.className = 'px-2.5 py-1 rounded text-slate-300';
-      }
-    }
-
-    function openResetModal() {
-      const m = document.getElementById('resetModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeResetModal() {
-      const m = document.getElementById('resetModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function confirmResetTemplates() {
-      appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
-      saveState();
-      try {
-        history.replaceState(null, '', window.location.pathname + window.location.search);
-      } catch (e) {}
-      document.getElementById('saveLinkBox').value = '';
-      document.getElementById('linkSyncStatus').textContent = 'Paste link on any laptop to restore';
-      syncInputsFromState();
-      closeResetModal();
-      showToast('Reset to starter templates.');
-    }
-
-    function downloadTextFile(filename, content, mimeType = 'text/plain;charset=utf-8') {
-      const blob = new Blob([content], { type: mimeType });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    function exportMarkdownBundle() {
-      const student = (appState.meta.studentName || 'Student').trim();
-      const project = (appState.meta.projectTitle || 'SHAPESHIFT M6').trim();
-      const yml = [
-        `site_name: "${student} - ${project}"`,
-        `theme:`,
-        `  name: material`,
-        `  font:`,
-        `    text: Ubuntu`,
-        `    code: Ubuntu Mono`,
-        `nav:`,
-        `  - Home: index.md`,
-        `  - Proposal: proposal.md`,
-        `  - Applications & Implications: applications.md`,
-        `  - Design & Fabrication Plan: design-plan.md`
-      ].join('\n');
-
-      downloadTextFile('mkdocs.yml', yml);
-      downloadTextFile(`${currentDocKey}.md`, resolveMediaTokens(appState.pages[currentDocKey] || ''));
-      showToast(`Exported mkdocs.yml and ${currentDocKey}.md`);
-    }
-
-    function exportStandaloneHTML() {
-      const student = (appState.meta.studentName || 'Student').trim();
-      const project = (appState.meta.projectTitle || 'SHAPESHIFT M6').trim();
-      const color = appState.meta.accentColor || '#957dad';
-      const sectionsHtml = ['index', 'proposal', 'applications', 'design'].map(key => {
-        const htmlBody = marked.parse(resolveMediaTokens(appState.pages[key] || ''));
-        return `<section style="margin-bottom:48px;">${htmlBody}</section><hr/>`;
-      }).join('\n');
-
-      const docHtml = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${student} - ${project}</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 820px; margin: 0 auto; padding: 24px; color: #1e293b; line-height: 1.6; }
-    header { background: ${color}; color: #fff; padding: 18px 24px; border-radius: 8px; margin-bottom: 28px; }
-    img { max-width: 100%; height: auto; border-radius: 6px; }
-    table { width: 100%; border-collapse: collapse; margin: 16px 0; }
-    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
-    pre { background: #f1f5f9; padding: 12px; border-radius: 6px; overflow-x: auto; }
   </style>
 </head>
 <body>
   <header>
-    <h1 style="margin:0;font-size:1.5rem;">${project}</h1>
-    <div style="font-size:0.9rem;opacity:0.95;">${student}</div>
+    <div class="brand">
+      <h1>SHAPESHIFT M6 — Design &amp; Circuit Step Slots</h1>
+      <p>Add step-by-step images and notes for both 3D/mechanical design and circuit work</p>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="success" onclick="copySaveLink()">Copy Save Link</button>
+      <button type="button" onclick="exportMarkdown()">Export .md</button>
+      <button type="button" onclick="window.print()">Print / Save PDF</button>
+      <button type="button" class="danger-outline" onclick="resetAll()">Reset Slots</button>
+    </div>
   </header>
-  ${sectionsHtml}
-</body>
-</html>`;
-      downloadTextFile('shapeshift-m6-documentation.html', docHtml, 'text/html;charset=utf-8');
-      showToast('Exported shapeshift-m6-documentation.html');
+
+  <main class="container">
+    <section class="meta-strip" aria-label="Project details">
+      <div class="field">
+        <label for="studentName">Student Name</label>
+        <input id="studentName" type="text" placeholder="e.g., Ugyen Rigpa Yeshey" oninput="onMetaChange()" />
+      </div>
+      <div class="field">
+        <label for="projectName">Project Name</label>
+        <input id="projectName" type="text" placeholder="e.g., SHAPESHIFT M6" oninput="onMetaChange()" />
+      </div>
+      <div class="field">
+        <label for="labName">School / Fab Lab</label>
+        <input id="labName" type="text" placeholder="e.g., The Royal Academy" oninput="onMetaChange()" />
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Documentation track">
+      <button type="button" id="tab-design" class="tab-btn active" onclick="switchTrack('design')">
+        1. Design Steps (Sketch &amp; 3D CAD)
+      </button>
+      <button type="button" id="tab-circuit" class="tab-btn" onclick="switchTrack('circuit')">
+        2. Circuit Steps (Wiring, Sim &amp; PCB)
+      </button>
+    </nav>
+
+    <div class="section-header">
+      <div>
+        <h2 id="trackTitle">Design Steps</h2>
+        <p id="trackSubtitle">Upload an image for each step and write a short caption about what you did or changed.</p>
+      </div>
+      <button type="button" class="primary" onclick="addStepSlot()">+ Add Step Slot</button>
+    </div>
+
+    <div id="slotsGrid" class="slots-grid"></div>
+
+    <div class="status-bar">
+      <span id="saveIndicator">Saved locally in this browser</span>
+      <span id="slotCountLabel"></span>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "shapeshift_m6_step_slots_v1";
+
+    const DEFAULT_STATE = {
+      meta: {
+        studentName: "Ugyen Rigpa Yeshey",
+        projectName: "SHAPESHIFT M6",
+        labName: "The Royal Academy"
+      },
+      tracks: {
+        design: [
+          {
+            id: "d1",
+            title: "Step 1: Notebook Sketch & Dimensions",
+            notes: "Hand sketch of the 150 mm sphere (3 mm wall), internal drive frame, and docking ports.",
+            image: ""
+          },
+          {
+            id: "d2",
+            title: "Step 2: Base Shell / Plane Sketch",
+            notes: "Initial plane setup and outer shell / split-line layout in CAD.",
+            image: ""
+          },
+          {
+            id: "d3",
+            title: "Step 3: Extrude / Internal Frame",
+            notes: "Internal drive carriage, wheel clearance, and docking port mounts.",
+            image: ""
+          },
+          {
+            id: "d4",
+            title: "Step 4: Assembly & Fit Check",
+            notes: "Checking how shell halves, counterweight, and docking parts fit together.",
+            image: ""
+          }
+        ],
+        circuit: [
+          {
+            id: "c1",
+            title: "Step 1: Pin & Subsystem Plan",
+            notes: "XIAO ESP32-C3, TB6612FNG + 2x N20 motors, 3x MG90S servos on D2, 3x A3144 Hall sensors wired-OR on D9 (10k pull-up).",
+            image: ""
+          },
+          {
+            id: "c2",
+            title: "Step 2: Simulation / Breadboard Test",
+            notes: "Testing motor direction, Hall sensor D9 signal, and servo D2 movement.",
+            image: ""
+          },
+          {
+            id: "c3",
+            title: "Step 3: Schematic & Power Decoupling",
+            notes: "Schematic connections and decoupling/power rail notes.",
+            image: ""
+          },
+          {
+            id: "c4",
+            title: "Step 4: PCB Layout / Bench Verification",
+            notes: "Board layout or physical test results before sealing inside the sphere.",
+            image: ""
+          }
+        ]
+      }
+    };
+
+    let activeTrack = "design";
+    let state = loadInitialState();
+
+    function encodeState(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     }
 
-    // Initialize on load (restores from #save=... URL hash first, then localStorage)
-    window.addEventListener('DOMContentLoaded', () => {
-      syncInputsFromState();
-      if ((window.location.hash || '').startsWith('#save=')) {
-        document.getElementById('saveLinkBox').value = window.location.href;
-        document.getElementById('linkSyncStatus').textContent = 'Progress restored from save link';
-        showToast('Progress loaded from save link.');
+    function decodeState(str) {
+      let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
       }
-    });
+      const json = new TextDecoder().decode(bytes);
+      return JSON.parse(json);
+    }
+
+    function normalizeState(raw) {
+      const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      if (!raw || typeof raw !== "object") return base;
+      base.meta = {
+        studentName: raw.meta?.studentName ?? base.meta.studentName,
+        projectName: raw.meta?.projectName ?? base.meta.projectName,
+        labName: raw.meta?.labName ?? base.meta.labName
+      };
+      if (Array.isArray(raw.tracks?.design)) {
+        base.tracks.design = raw.tracks.design;
+      }
+      if (Array.isArray(raw.tracks?.circuit)) {
+        base.tracks.circuit = raw.tracks.circuit;
+      }
+      return base;
+    }
+
+    function loadInitialState() {
+      try {
+        const hash = window.location.hash || "";
+        if (hash.startsWith("#save=")) {
+          const parsed = normalizeState(decodeState(hash.slice(6)));
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+          } catch (_) {}
+          return parsed;
+        }
+      } catch (err) {
+        console.warn("Could not read #save hash:", err);
+      }
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return normalizeState(JSON.parse(saved));
+        }
+      } catch (err) {
+        console.warn("Could not read localStorage:", err);
+      }
+
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function persistLocal(msg = "Saved locally in this browser") {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        document.getElementById("saveIndicator").textContent = msg;
+      } catch (err) {
+        document.getElementById("saveIndicator").textContent = "Local storage full — try smaller images or Copy Save Link";
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    function syncMetaInputs() {
+      document.getElementById("studentName").value = state.meta.studentName;
+      document.getElementById("projectName").value = state.meta.projectName;
+      document.getElementById("labName").value = state.meta.labName;
+    }
+
+    function onMetaChange() {
+      state.meta.studentName = document.getElementById("studentName").value;
+      state.meta.projectName = document.getElementById("projectName").value;
+      state.meta.labName = document.getElementById("labName").value;
+      persistLocal("Saved details locally");
+    }
+
+    function switchTrack(track) {
+      activeTrack = track;
+      document.getElementById("tab-design").classList.toggle("active", track === "design");
+      document.getElementById("tab-circuit").classList.toggle("active", track === "circuit");
+
+      if (track === "design") {
+        document.getElementById("trackTitle").textContent = "Design Steps (Sketch & 3D CAD)";
+        document.getElementById("trackSubtitle").textContent =
+          "Add a slot for each design step—sketches, plane setup, extrusions, shell splits, or assemblies.";
+      } else {
+        document.getElementById("trackTitle").textContent = "Circuit Steps (Wiring, Simulation & PCB)";
+        document.getElementById("trackSubtitle").textContent =
+          "Add a slot for each circuit step—pin layout, simulation, schematic, or board test.";
+      }
+      renderSlots();
+    }
+
+    function addStepSlot() {
+      const list = state.tracks[activeTrack];
+      const nextNum = list.length + 1;
+      const prefix = activeTrack === "design" ? "d" : "c";
+      list.push({
+        id: prefix + "_" + Date.now() + "_" + nextNum,
+        title: `Step ${nextNum}: `,
+        notes: "",
+        image: ""
+      });
+      persistLocal("Added new step slot");
+      renderSlots();
+    }
+
+    function removeStepSlot(index) {
+      const list = state.tracks[activeTrack];
+      if (list.length <= 1) {
+        showToast("Keep at least one step slot.");
+        return;
+      }
+      list.splice(index, 1);
+      persistLocal("Removed step slot");
+      renderSlots();
+    }
+
+    function updateStepTitle(index, value) {
+      state.tracks[activeTrack][index].title = value;
+      persistLocal("Saved step title");
+    }
+
+    function updateStepNotes(index, value) {
+      state.tracks[activeTrack][index].notes = value;
+      persistLocal("Saved step notes");
+    }
+
+    function handleImageFile(index, event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.tracks[activeTrack][index].image = reader.result;
+        persistLocal("Image added to step slot");
+        renderSlots();
+        showToast("Image added to step slot.");
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+
+    function clearStepImage(index) {
+      state.tracks[activeTrack][index].image = "";
+      persistLocal("Cleared step image");
+      renderSlots();
+    }
+
+    function renderSlots() {
+      const grid = document.getElementById("slotsGrid");
+      const list = state.tracks[activeTrack];
+      grid.innerHTML = "";
+
+      list.forEach((slot, idx) => {
+        const card = document.createElement("article");
+        card.className = "step-card";
+
+        const top = document.createElement("div");
+        top.className = "step-top";
+
+        const badge = document.createElement("span");
+        badge.className = "step-badge";
+        badge.textContent = `${activeTrack === "design" ? "DESIGN" : "CIRCUIT"} SLOT ${idx + 1}`;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger-outline";
+        delBtn.textContent = "Delete Slot";
+        delBtn.onclick = () => removeStepSlot(idx);
+
+        top.appendChild(badge);
+        top.appendChild(delBtn);
+
+        const titleField = document.createElement("div");
+        titleField.className = "field";
+        const titleLabel = document.createElement("label");
+        titleLabel.textContent = "Step Title";
+        const titleInput = document.createElement("input");
+        titleInput.type = "text";
+        titleInput.value = slot.title;
+        titleInput.placeholder = "e.g., Step 1: Initial Sketch";
+        titleInput.oninput = (e) => updateStepTitle(idx, e.target.value);
+        titleField.appendChild(titleLabel);
+        titleField.appendChild(titleInput);
+
+        const dropZone = document.createElement("div");
+        dropZone.className = "image-drop";
+        if (slot.image) {
+          const img = document.createElement("img");
+          img.src = slot.image;
+          img.alt = slot.title || `Step ${idx + 1} image`;
+          dropZone.appendChild(img);
+        } else {
+          const ph = document.createElement("div");
+          ph.className = "placeholder-text";
+          ph.textContent = "No image in this slot yet — click Add Image below.";
+          dropZone.appendChild(ph);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "slot-actions";
+
+        const uploadLbl = document.createElement("label");
+        uploadLbl.className = "upload-label";
+        const fileInp = document.createElement("input");
+        fileInp.type = "file";
+        fileInp.accept = "image/*";
+        fileInp.onchange = (e) => handleImageFile(idx, e);
+        uploadLbl.appendChild(document.createTextNode(slot.image ? "Replace Image" : "+ Add Image"));
+        uploadLbl.appendChild(fileInp);
+
+        actions.appendChild(uploadLbl);
+
+        if (slot.image) {
+          const remImgBtn = document.createElement("button");
+          remImgBtn.type = "button";
+          remImgBtn.textContent = "Remove Image";
+          remImgBtn.onclick = () => clearStepImage(idx);
+          actions.appendChild(remImgBtn);
+        }
+
+        const notesField = document.createElement("div");
+        notesField.className = "field";
+        const notesLabel = document.createElement("label");
+        notesLabel.textContent = "What Happened / Notes";
+        const notesArea = document.createElement("textarea");
+        notesArea.rows = 3;
+        notesArea.value = slot.notes;
+        notesArea.placeholder = "Write a short note about this step, dimension, or change...";
+        notesArea.oninput = (e) => updateStepNotes(idx, e.target.value);
+        notesField.appendChild(notesLabel);
+        notesField.appendChild(notesArea);
+
+        card.appendChild(top);
+        card.appendChild(titleField);
+        card.appendChild(dropZone);
+        card.appendChild(actions);
+        card.appendChild(notesField);
+
+        grid.appendChild(card);
+      });
+
+      const dCount = state.tracks.design.length;
+      const cCount = state.tracks.circuit.length;
+      document.getElementById("slotCountLabel").textContent =
+        `Design slots: ${dCount} • Circuit slots: ${cCount}`;
+    }
+
+    function copySaveLink() {
+      const encoded = encodeState(state);
+      try {
+        history.replaceState(null, "", "#save=" + encoded);
+      } catch (_) {
+        window.location.hash = "save=" + encoded;
+      }
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(
+          () => showToast("Save link copied! Paste it to open on another laptop."),
+          () => showToast("URL updated in address bar — copy it from there.")
+        );
+      } else {
+        showToast("URL updated in address bar — copy it from there.");
+      }
+    }
+
+    function exportMarkdown() {
+      const lines = [
+        `# ${state.meta.projectName || "Project"} — Design & Circuit Steps`,
+        "",
+        `**Student:** ${state.meta.studentName || ""}  `,
+        `**Lab / School:** ${state.meta.labName || ""}`,
+        "",
+        "## Design Steps"
+      ];
+
+      state.tracks.design.forEach((s, i) => {
+        lines.push("", `### ${s.title || `Design Step ${i + 1}`}`);
+        if (s.notes) lines.push("", s.notes);
+        if (s.image) lines.push("", `![${s.title || `Design Step ${i + 1}`}](${s.image})`);
+      });
+
+      lines.push("", "## Circuit Steps");
+      state.tracks.circuit.forEach((s, i) => {
+        lines.push("", `### ${s.title || `Circuit Step ${i + 1}`}`);
+        if (s.notes) lines.push("", s.notes);
+        if (s.image) lines.push("", `![${s.title || `Circuit Step ${i + 1}`}](${s.image})`);
+      });
+
+      const blob = new Blob([lines.join("
+")], { type: "text/markdown;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "design-and-circuit-steps.md";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      showToast("Exported design-and-circuit-steps.md");
+    }
+
+    function resetAll() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      persistLocal("Reset to default step slots");
+      try {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      } catch (_) {}
+      syncMetaInputs();
+      renderSlots();
+      showToast("Reset step slots to default.");
+    }
+
+    syncMetaInputs();
+    renderSlots();
+    if ((window.location.hash || "").startsWith("#save=")) {
+      showToast("Loaded progress from save link.");
+    }
   </script>
 </body>
 </html>
